@@ -1,0 +1,462 @@
+/*
+ * SM-tema: resultattavla för videoströmmen.
+ * Bygger på owlcms "transparent" och ändrar bara utseendet.
+ *
+ * Färgregler:
+ *   guldfylld ruta         = försök som pågår
+ *   orange kant och text   = nästa lyftares försök
+ *   gul text och guldkant  = aktuell lyftare
+ *   lila                   = rekordförsök, grönt = nytt rekord
+ */
+@import "../transparent/results.css";
+
+.wrapper {
+    font-family: var(--smFont);
+    padding: 40px 56px;
+}
+
+.blockPositioningWrapper {
+    background: none;
+    padding: 0;
+    margin: 0;
+    gap: 18px;
+    flex-grow: 0;
+}
+
+/* ---------- tävlingslist: sköld + namn + grupp ---------- */
+.video {
+    font-family: var(--smFont);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 6px 24px 6px 12px;
+    background: var(--smNavy);
+    border: 4px solid var(--smGold);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+}
+
+.video .eventlogo {
+    flex: 0 0 auto;
+    width: var(--videoHeaderLogoSize);
+    height: var(--videoHeaderLogoSize);
+}
+
+.video .federationlogo {
+    display: none;
+}
+
+.video .videoheader {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 18px;
+    text-align: start;
+    text-transform: uppercase;
+}
+
+.video .videoheader .groupInfo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.video .videoheader > div:last-child {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--smGold);
+}
+
+.video .videoheader > div:last-child::before {
+    content: "·";
+    margin-inline-end: 18px;
+    color: rgb(255 255 255 / 0.5);
+}
+
+/* ---------- lyftarrad (visas bara utanför videoläget) ---------- */
+.attemptBar {
+    font-family: var(--smFont);
+    background: var(--smNavyDark);
+    border: 4px solid var(--smGold);
+    border-radius: 14px;
+    padding: 12px 14px 12px 24px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+}
+
+.attemptBar .athleteInfo {
+    align-items: center;
+    gap: 24px;
+    font-weight: 800;
+}
+
+.attemptBar .startNumber span {
+    min-width: 1.6em;
+    width: auto;
+    padding: 2px 6px;
+    border-width: 3px;
+    border-radius: 8px;
+    color: var(--smGold);
+}
+
+.athleteInfo .fullName {
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.athleteInfo .clubName {
+    font-weight: 500;
+    font-size: 78%;
+    opacity: 0.9;
+}
+
+.athleteInfo .attempt {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 82%;
+}
+
+.athleteInfo .weight {
+    color: var(--athleteAttemptWeightColor);
+}
+
+.attemptBar .timer,
+.attemptBar .decisionBox {
+    width: 150px;
+    justify-content: center;
+    background: var(--smNavy);
+    border-radius: 8px;
+}
+
+/* ---------- resultattabell: mörk platta med guldram ---------- */
+:host .wrapper table.results,
+:host .wrapper.Results table.results {
+    --nameWidth: 1fr;
+    --clubWidth: max-content;
+    --categoryWidth: 0;
+    --birthWidth: 0;
+    --rowSmallSpacerHeight: 6px;
+
+    font-size: 27px;
+    font-weight: 700;
+    background: var(--smPanel);
+    border: 4px solid var(--smGold);
+    border-radius: 14px;
+    padding: 10px 16px 14px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+    row-gap: 0;
+}
+
+:host table.results tr td,
+:host table.results tr th {
+    border: none;
+    min-height: 54px;
+    font-weight: 700;
+}
+
+:host .dark table.results tr td,
+:host .dark table.results tr th {
+    margin-bottom: var(--rowSmallSpacerHeight);
+}
+
+/* rubrikrad */
+:host table.results tr.head th {
+    min-height: 0;
+    padding-block: 4px 8px;
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--smGold);
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid var(--smGold);
+}
+
+:host table.results tr.head th.name,
+:host table.results tr.head th.club {
+    justify-content: start;
+}
+
+:host .dark table.results tr th.vspacer,
+:host .dark table.results tr td.vspacer {
+    background: transparent;
+}
+
+:host .dark table.results tr.head th.vspacer {
+    border-bottom: 3px solid var(--smGold);
+}
+
+/* dolda kolumner (Klass, Född): även rubrikerna */
+:host table.results tr th.category,
+:host table.results tr td.category,
+:host table.results tr th.yob,
+:host table.results tr td.yob {
+    visibility: hidden;
+    padding: 0;
+    border: none;
+}
+
+/* rundade radändar */
+:host table.results tr td.start {
+    border-radius: 8px 0 0 8px;
+}
+
+:host table.results tr td.totalRank {
+    border-radius: 0 8px 8px 0;
+}
+
+:host table.results tr td.club {
+    padding-inline-end: 24px;
+}
+
+/* startnummer i guldram */
+:host table.results tr td.start div {
+    min-width: 1.6em;
+    padding: 0 6px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--smGold);
+    color: var(--smGold);
+    font-size: 82%;
+    text-align: center;
+}
+
+:host table.results tr td.name {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+:host table.results tr td.club {
+    justify-content: start;
+    font-weight: 500;
+    font-size: 88%;
+}
+
+/* försöksrutor */
+:host table.results tr td.good div,
+:host table.results tr td.fail div,
+:host table.results tr td.request div,
+:host table.results tr td.empty div {
+    min-width: 3.4ch;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+:host table.results tr td.good,
+:host table.results tr td.fail {
+    background-color: var(--BackgroundColor);
+}
+
+:host table.results tr td.good div {
+    background: var(--GoodBackgroundColor);
+    color: var(--GoodTextColor);
+}
+
+:host table.results tr td.fail div {
+    background: var(--FailBackgroundColor);
+    color: var(--FailTextColor);
+}
+
+:host table.results tr td.request,
+:host table.results tr td.empty {
+    font-style: normal;
+}
+
+/* pågående försök: guldfylld ruta, blinkar inte */
+:host table.results tr td.request.current div {
+    background: var(--smGold);
+    color: var(--smNavyDark);
+    font-weight: 800;
+    animation: none;
+}
+
+/* nästa försök: orange ram och text */
+:host table.results tr td.request.next div {
+    color: var(--smOrange);
+    font-weight: 800;
+    box-shadow: inset 0 0 0 3px var(--smOrange);
+}
+
+/* bäst och total: fet vit text, ingen blå ruta */
+:host table.results tr td.best,
+:host table.results tr td.total {
+    font-weight: 800;
+}
+
+/* aktuell lyftare: gul ton, gult namn, guldkant till vänster */
+:host table.results tr.current td {
+    background-color: rgb(251 199 30 / 0.22);
+}
+
+:host table.results tr.current td.name {
+    color: var(--smGold);
+}
+
+:host table.results tr.current td.start {
+    box-shadow: inset 8px 0 0 var(--smGold);
+}
+
+/* nästa lyftare: orange ton, orange namn, orange kant till vänster */
+:host table.results tr.next td {
+    background-color: rgb(255 153 51 / 0.2);
+}
+
+:host table.results tr.next td.name {
+    color: var(--smOrange);
+}
+
+:host table.results tr.next td.start {
+    box-shadow: inset 8px 0 0 var(--smOrange);
+}
+
+:host table.results tr.current td.vspacer,
+:host table.results tr.next td.vspacer {
+    background: transparent;
+}
+
+:host table.results tr.current div.blink,
+:host .dark table.results div.blink {
+    animation: none;
+}
+
+/* mellanrum mellan klasser */
+:host table.results tr td.spacer {
+    min-height: 0;
+    max-height: none;
+    height: 12px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+/* klassrubrik (om "visa klassrubriker" är på) */
+:host table.results tr td.categoryGroupHeader {
+    grid-column: 1 / -1;
+    min-height: 0;
+    justify-content: start;
+    padding: 6px 0 2px 4px;
+    background: transparent;
+    color: var(--smGold);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ---------- rekordruta längst ner ---------- */
+.recordsFiller {
+    display: none;
+}
+
+.recordRow {
+    position: relative;
+    align-items: stretch;
+    column-gap: 16px;
+    padding: 10px 14px;
+    background: var(--smNavyDark);
+    border: 4px solid var(--smGold);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+    font-family: var(--smFont);
+    --recordValueCellWidth: 96px;
+    --recordValueCellHeight: 36px;
+}
+
+.recordRow > .branding {
+    display: none !important;
+}
+
+:host .dark .recordBox,
+:host .dark .recordBoxPersonal,
+:host .dark .recordTitleBlock {
+    outline: none;
+    background: transparent;
+    gap: 4px 6px;
+    grid-template-rows: 28px;
+    grid-auto-rows: var(--recordValueCellHeight);
+    align-items: center;
+}
+
+:host .dark .recordTitleBlock {
+    text-align: start;
+}
+
+:host .dark div.recordLiftType {
+    line-height: 28px;
+    padding: 0;
+}
+
+:host .dark .recordName.recordTitle {
+    height: 28px;
+    line-height: 28px;
+}
+
+:host .dark .recordName {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+:host .dark .recordName.recordTitle {
+    color: var(--smGold);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+:host .dark .recordBox .recordCat,
+:host .dark .recordTitleBlock .recordLiftTypeSpacer {
+    display: none;
+}
+
+:host .dark div.recordLiftType,
+:host .dark .recordLiftTypeSpacer {
+    outline: none;
+}
+
+:host .dark span.recordLiftType {
+    color: var(--smGold);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+:host .dark .recordCell {
+    outline: none;
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* rekord som det pågående försöket gäller */
+:host .dark .recordCell.highlight {
+    border-radius: 6px;
+}
+
+:host .dark .recordNotification.new ~ .recordCell,
+:host .dark .recordRow:has(.recordNotification.new) .recordCell.highlight {
+    background-color: var(--smNewRecord) !important;
+}
+
+/* notis: rekordförsök / nytt rekord */
+.recordNotification {
+    border-radius: 10px;
+    outline: none;
+    box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.35);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.recordNotification.none {
+    visibility: hidden;
+}
+
+/* owlcms-märket nere till höger */
+.branding {
+    font-family: var(--smFont);
+    opacity: 0.6;
+}

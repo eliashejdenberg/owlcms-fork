@@ -1,0 +1,94 @@
+/*
+ * SM-tema för owlcms (videoströmmen / OBS).
+ * Färger från SM-sändningsgrafiken. Bara CSS: välj temat genom att skriva "sm"
+ * som videostil (Förbered tävling > Språk och systeminställningar > Anpassning).
+ *
+ * Typsnitt: Montserrat om det är installerat på datorn som kör OBS,
+ * annars Noto Sans ("BigTitle") som följer med owlcms.
+ */
+@import "../public/colors.css";
+
+* {
+    --pageBackgroundColor: transparent;
+
+    --smNavy: #273186;        /* ljusare blå: tävlingslisten */
+    --smNavyDark: #1b2366;    /* mörk blå: lyftarrad och resultattabell */
+    --smPanel: rgb(27 35 102 / 0.96);
+    --smGold: #fbc71e;        /* guld: ramar, pågående försök */
+    --smWhite: #ffffff;
+    --smRed: #c8102e;         /* underkänt */
+    --smOrange: #ff9933;      /* nästa lyftare */
+    --smRecordAttempt: #8155e6;  /* rekordförsök */
+    --smNewRecord: #178a3e;      /* nytt rekord */
+    --smDown: #4ade80;           /* nedsignal */
+    --smFont: "Montserrat", "BigTitle", Arial, sans-serif;
+}
+
+.wrapper {
+    --startNumberBoxColor: var(--smGold);
+    --breakTimerColor: var(--smGold);
+    --athleteTimerColor: var(--smWhite);
+    --athleteAttemptWeightColor: var(--smGold);
+    --downColor: var(--smDown);
+
+    --athleteNameColor: var(--smWhite);
+    --athleteCategoryColor: var(--smWhite);
+    --athleteTeamColor: var(--smWhite);
+    --athleteAttemptColor: var(--smGold);
+    --groupInfoColor: var(--smWhite);
+
+    --videoHeaderBackgroundColor: var(--smNavy);
+    --videoHeaderTextColor: var(--smWhite);
+    --videoHeaderLogoSize: 46px;
+    --videoHeaderLogoAreaWidth: 60px;
+}
+
+.dark {
+    --blockBackgroundColor: transparent;
+
+    --TableBorders: transparent;
+    --TextColor: var(--smWhite);
+    --BackgroundColor: rgb(255 255 255 / 0.06);
+
+    --TitleTextColor: var(--smGold);
+    --TitleBackgroundColor: transparent;
+
+    --CurrentTextColor: var(--smGold);
+    --CurrentBackgroundColor: var(--BackgroundColor);
+    --NextTextColor: var(--smOrange);
+    --NextBackgroundColor: var(--BackgroundColor);
+
+    --RequestTextColor: rgb(255 255 255 / 0.7);
+    --RequestBackgroundColor: var(--BackgroundColor);
+
+    --GoodTextColor: var(--smNavy);
+    --GoodBackgroundColor: var(--smWhite);
+    --FailTextColor: var(--smWhite);
+    --FailBackgroundColor: var(--smRed);
+
+    --TotalTextColor: var(--smWhite);
+    --TotalBackgroundColor: var(--BackgroundColor);
+
+    --SpacerBackgroundColor: transparent;
+    --EmptyTextColor: rgb(255 255 255 / 0.5);
+    --EmptyBackgroundColor: var(--BackgroundColor);
+
+    --RecordBoxBorder: transparent;
+    --RecordBoxBackground: transparent;
+    --RecordBoxText: var(--smWhite);
+    --RecordCellBorderColor: transparent;
+    --RecordCatBackground: var(--smGold);
+    --RecordCatText: var(--smNavy);
+    --RecordValueText: var(--smWhite);
+    --RecordValueBackground: rgb(255 255 255 / 0.08);
+    --RecordNameBackground: transparent;
+    --RecordNameText: var(--smWhite);
+    --RecordLiftTypeBackground: transparent;
+    --RecordLiftTypeText: var(--smGold);
+    --RecordLiftTypeBorder: transparent;
+
+    --RecordHighlightBackground: var(--smNewRecord);
+    --RecordHighlightText: var(--smWhite);
+    --AttemptHighlightBackground: var(--smRecordAttempt);
+    --AttemptHighlightText: var(--smWhite);
+}

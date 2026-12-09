@@ -1,0 +1,8 @@
+/* SM-tema: samma kolumner som resultattavlan */
+@import "./resultsCustomization.css";
+
+* {
+    --startWidth: 0;
+    --startVisibility: hidden;
+    --medalSize: 1.4em;
+}

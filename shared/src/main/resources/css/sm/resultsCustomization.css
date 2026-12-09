@@ -1,0 +1,12 @@
+/* SM-tema: kolumner för videoströmmen. Klass och Född döljs. */
+@import "../public/resultsCustomization.css";
+
+* {
+    --categoryWidth: 0;
+    --categoryVisibility: hidden;
+    --birthWidth: 0;
+    --birthVisibility: hidden;
+    --liftResultWidth: 4.6ch;
+    --spacerWidth: 0.9vw;
+    --tableWidthRatio: 100%;
+}
