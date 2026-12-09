@@ -1,2 +1,40 @@
-/* SM-tema: samma som transparent */
-@import "../transparent/startListCustomization.css";
+/* SM-tema: startlista. Klass visas, Född döljs. */
+@import "../public/startListCustomization.css";
+
+* {
+    --birthWidth: 0;
+    --birthVisibility: hidden;
+}
+
+.blockPositioningWrapper {
+    width: 100% !important;
+}
+
+:host .wrapper table.results.startList {
+    --nameWidth: 1fr;
+    --clubWidth: max-content;
+    --categoryWidth: max-content;
+    --birthWidth: 0;
+    --spacerWidth: 0;
+}
+
+:host table.results.startList tr th.category,
+:host table.results.startList tr td.category {
+    visibility: visible;
+    padding-inline: 24px;
+}
+
+:host table.results.startList tr th.entry,
+:host table.results.startList tr td.entry {
+    justify-content: center;
+    border-radius: 0 8px 8px 0;
+    font-weight: 800;
+}
+
+:host table.results.startList tr td.club {
+    border-radius: 0;
+}
+
+:host table.results.startList tr td.spacer {
+    height: 12px;
+}

@@ -1,2 +1,12 @@
-/* SM-tema: samma som transparent */
-@import "../transparent/resultsMultiCustomization.css";
+/* SM-tema: kolumner för flergruppsvyn. Klass och Född döljs. */
+@import "../public/resultsMultiCustomization.css";
+
+* {
+    --categoryWidth: 0;
+    --categoryVisibility: hidden;
+    --birthWidth: 0;
+    --birthVisibility: hidden;
+    --liftResultWidth: 4.6ch;
+    --spacerWidth: 0.9vw;
+    --tableWidthRatio: 100%;
+}

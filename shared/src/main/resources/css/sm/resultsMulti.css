@@ -1,2 +1,3 @@
-/* SM-tema: samma som transparent */
+/* SM-tema: resultattavla med placering per åldersgrupp (flergruppsvy) */
 @import "../transparent/resultsMulti.css";
+@import "./smTable.css";
