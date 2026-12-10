@@ -59,6 +59,7 @@ import app.owlcms.nui.displays.scoreboards.NCurrentAthletePage;
 import app.owlcms.nui.displays.scoreboards.PublicRankingOrderPage;
 import app.owlcms.nui.displays.scoreboards.PublicStartListPage;
 import app.owlcms.nui.displays.scoreboards.WarmupMultiRanksPage;
+import app.owlcms.nui.displays.scoreboards.RankingTowerPage;
 import app.owlcms.nui.displays.scoreboards.WarmupNoLeadersPage;
 import app.owlcms.nui.displays.scoreboards.WarmupScoreboardPage;
 import app.owlcms.nui.home.HomeNavigationContent;
@@ -197,11 +198,14 @@ public class VideoNavigationContent extends BaseNavigationContent
 		Button scoreboardRankings = openInNewTabWithFopQueryParameters(PublicRankingOrderPage.class,
 		        Translator.translate("Scoreboard.RankingOrderButton"), "video=true&currentAttempt=false&showMedals=true");
 
+		Button rankingTower = openInNewTabWithFopQueryParameters(RankingTowerPage.class,
+		        Translator.translate("RankingTower"), "video=true");
+
 		VerticalLayout intro1 = new VerticalLayout();
 		// addP(intro1, Translator.translate("darkModeSelect"));
 		FlexibleGridLayout grid1 = HomeNavigationContent.navigationGrid(scoreboard, scoreboardWLeaders,
 		        scoreboardRankings,
-		        scoreboardMultiRanks);
+		        scoreboardMultiRanks, rankingTower);
 		doGroup(Translator.translate("Scoreboards"), intro1, grid1, this);
 	}
 

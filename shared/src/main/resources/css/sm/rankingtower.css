@@ -1,0 +1,81 @@
+/*
+ * SM-tema: rankingtorn (pågående lyft, gruppen som lyfter).
+ * Mörkblå platta, ljusare blå rubrik, guldlist med lyftets namn.
+ */
+@import "../public/rankingtower.css";
+
+.wrapper {
+    --towerBackground: var(--smPanel);
+    --towerAccentColor: var(--smGold);
+    --towerCurrentBackground: rgb(251 199 30 / 0.22);
+    --towerNextBackground: rgb(255 153 51 / 0.16);
+    font-family: var(--smFont);
+}
+
+.towerHeader {
+    background: var(--smNavy);
+}
+
+.towerTitle .competitionName {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.towerTitle .groupDescription {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.liftName {
+    font-weight: 800;
+    color: var(--smNavyDark);
+}
+
+.towerRow {
+    font-weight: 700;
+}
+
+.towerRow .rank,
+.towerRow .name,
+.towerRow .best {
+    font-weight: 800;
+}
+
+.towerRow.towerHead,
+.towerRow.towerHead .name {
+    font-weight: 800;
+}
+
+.towerRow .startNumber span {
+    color: var(--smGold);
+}
+
+.attempt.good {
+    background: var(--smWhite);
+}
+
+.attempt.fail {
+    background: var(--smRed);
+}
+
+.attempt.next {
+    box-shadow: inset 0 0 0 2px var(--smOrange);
+}
+
+.towerRow.current .name {
+    color: var(--smGold);
+}
+
+.towerRow.next .name {
+    color: var(--smOrange);
+}
+
+.towerRow.current::before {
+    background: var(--smGold);
+}
+
+.towerRow.next::before {
+    background: var(--smOrange);
+}

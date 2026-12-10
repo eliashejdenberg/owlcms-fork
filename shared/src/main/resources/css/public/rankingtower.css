@@ -1,0 +1,217 @@
+/*
+ * Ranking tower (RankingTower.js): narrow vertical ranking of the current group
+ * for the lift in progress, drawn as a video overlay in the top left corner.
+ * Colors come from colors.css so the tower follows the selected style.
+ */
+:host {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.wrapper {
+    --towerFontSize: 22px;
+    --towerRowHeight: 44px;
+    --towerMarkerWidth: 13px;
+    --towerMarkerHeight: 22px;
+    --towerHighlightWidth: 6px;
+    --towerCurrentBackground: rgb(255 255 0 / 0.18);
+    --towerNextBackground: rgb(255 165 0 / 0.16);
+    --towerBackground: rgb(0 0 0 / 0.85);
+    --towerAccentColor: var(--CurrentTextColor, yellow);
+
+    width: 100vw;
+    height: 100vh;
+    padding: 48px 64px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--pageTextColor, white);
+    background: transparent;
+    display: block !important;
+}
+
+.tower {
+    display: block;
+    width: max-content;
+    min-width: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--towerBackground);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+}
+
+/* header: logo, competition, group */
+.towerHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--videoHeaderBackgroundColor);
+    color: var(--videoHeaderTextColor);
+}
+
+.towerHeader .eventlogo {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    background-image: url('../../logos/left.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.towerTitle .competitionName {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.towerTitle .groupDescription {
+    font-size: 15px;
+    line-height: 1.15;
+    color: var(--towerAccentColor);
+}
+
+/* lift in progress */
+.liftName {
+    padding: 6px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: black;
+    background: var(--towerAccentColor);
+}
+
+/* rows */
+.towerRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--towerRowHeight);
+    padding-inline-end: 12px;
+    font-size: var(--towerFontSize);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.towerRow + .towerRow {
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.towerRow.towerHead {
+    height: 30px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--towerAccentColor);
+}
+
+.towerRow .rank {
+    flex: 0 0 46px;
+    text-align: center;
+}
+
+.towerRow .startNumber {
+    flex: 0 0 auto;
+    min-width: 32px;
+    margin-inline-end: 12px;
+}
+
+.towerRow .startNumber span {
+    display: block;
+    min-width: 28px;
+    padding: 0 3px;
+    text-align: center;
+    font-size: 15px;
+    border: 2px solid var(--startNumberBoxColor);
+    border-radius: 6px;
+}
+
+.towerRow .name {
+    flex: 1 1 auto;
+    min-width: 6ch;
+    text-transform: uppercase;
+}
+
+.towerRow .attempts {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 4px;
+    margin-inline: 16px 12px;
+}
+
+.towerRow .best {
+    flex: 0 0 64px;
+    text-align: end;
+}
+
+/* attempt markers: color only */
+.attempt {
+    width: var(--towerMarkerWidth);
+    height: var(--towerMarkerHeight);
+    border-radius: 3px;
+}
+
+.attempt.good {
+    background: var(--GoodBackgroundColor, white);
+}
+
+.attempt.fail {
+    background: var(--FailBackgroundColor, red);
+}
+
+.attempt.current {
+    background: var(--towerAccentColor);
+}
+
+.attempt.next {
+    box-shadow: inset 0 0 0 2px var(--NextTextColor, orange);
+}
+
+.attempt.pending {
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.3);
+}
+
+/* current and next athlete */
+.towerRow.current {
+    background: var(--towerCurrentBackground);
+}
+
+.towerRow.current .name {
+    color: var(--CurrentTextColor, yellow);
+}
+
+.towerRow.next {
+    background: var(--towerNextBackground);
+}
+
+.towerRow.next .name {
+    color: var(--NextTextColor, orange);
+}
+
+.towerRow.current::before,
+.towerRow.next::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--towerHighlightWidth);
+    background: var(--CurrentTextColor, yellow);
+}
+
+.towerRow.next::before {
+    background: var(--NextTextColor, orange);
+}
+
+/* all three attempts done */
+.towerRow.done .name,
+.towerRow.done .best {
+    opacity: 0.55;
+}
