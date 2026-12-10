@@ -1,2 +1,50 @@
-/* SM-tema: samma som transparent */
+/*
+ * SM-tema: händelsenotiser för strömmen (rekordförsök, nytt rekord,
+ * jurybeslut, paus). Samma färger som rekordrutan på resultattavlan.
+ */
 @import "../transparent/eventmonitor.css";
+
+* {
+    --fontSize: 44px;
+}
+
+.wrapper {
+    font-family: var(--smFont);
+}
+
+.notification {
+    font-family: var(--smFont);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    min-width: 0;
+    padding: 14px 48px 16px;
+    border: 4px solid rgb(255 255 255 / 0.35);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+}
+
+.notification.neutralNotification,
+.notification.deliberationNotification {
+    color: var(--smGold);
+    background-color: var(--smNavyDark);
+}
+
+.notification.attemptNotification {
+    color: var(--smWhite);
+    background-color: var(--smRecordAttempt);
+}
+
+.notification.successNotification {
+    color: var(--smWhite);
+    background-color: var(--smNewRecord);
+}
+
+.notification.failNotification {
+    color: var(--smWhite);
+    background-color: var(--smRed);
+}
+
+.notification.invisibleNotification {
+    box-shadow: none;
+}
